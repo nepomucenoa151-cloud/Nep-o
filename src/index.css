@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-atlas-navy: #254675;
+  --color-atlas-navy-dark: #193256;
+  --color-atlas-navy-deep: #122642;
+  --color-atlas-navy-card: #1d3960;
+  --color-atlas-navy-elevated: #22416d;
+  --color-atlas-red: #f12832;
+  --color-atlas-red-dark: #c91d26;
+  --color-atlas-lime: #9fef38;
+  --color-atlas-lime-hover: #b2f45d;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #254675;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #254675;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle engineering grid background texture */
+.atlas-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Soft studio lighting gradients */
+.atlas-hero-glow {
+  background:
+    radial-gradient(ellipse 65% 50% at 50% 42%, rgba(159, 239, 56, 0.13) 0%, rgba(37, 70, 117, 0) 65%),
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(56, 102, 168, 0.45) 0%, rgba(37, 70, 117, 0) 70%);
+}
+
+.atlas-offer-glow {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 50%, rgba(159, 239, 56, 0.11) 0%, rgba(25, 50, 86, 0) 70%);
+}
+
+/* Realistic book & device mockup shadows */
+.mockup-shadow-lg {
+  box-shadow:
+    0 28px 60px -18px rgba(7, 16, 30, 0.68),
+    0 12px 24px -10px rgba(7, 16, 30, 0.5);
+}
+
+.mockup-shadow-md {
+  box-shadow:
+    0 20px 42px -14px rgba(7, 16, 30, 0.62),
+    0 8px 18px -8px rgba(7, 16, 30, 0.44);
+}
+
+/* Scroll reveal compositor-only transitions */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth FAQ accordion using grid rows (no layout thrashing jank) */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+@keyframes atlas-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.atlas-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: atlas-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.atlas-marquee-wrapper:hover .atlas-marquee-track,
+.atlas-marquee-wrapper:focus-within .atlas-marquee-track,
+.atlas-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-base,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .accordion-panel {
+    transition: none;
+  }
+
+  .atlas-marquee-wrapper {
+    overflow-x: auto;
+  }
+
+  .atlas-marquee-track {
+    animation: none;
+  }
+}

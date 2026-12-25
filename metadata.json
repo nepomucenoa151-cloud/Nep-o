@@ -1,0 +1,6 @@
+{
+  "name": "Atlas do Mecânico — Híbridos e Elétricos",
+  "description": "Guia técnico digital com 6 módulos e 2 bônus exclusivos para diagnóstico e manutenção de veículos híbridos e elétricos na rotina da oficina.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
