@@ -65,9 +65,10 @@ export function OfferCard() {
   const includedItems = [
     '6 MÓDULOS TÉCNICOS',
     '2 BÔNUS EXCLUSIVOS',
-    'CHECKLIST DE RECEPÇÃO',
-    'TABELA DE CONSULTA RÁPIDA (20 DTCs)',
-    'ACESSO DIGITAL',
+    '+ CHECKLIST DE RECEPÇÃO',
+    '+ TABELA DE CONSULTA RÁPIDA (20 DTCs)',
+    '+ ACESSO DIGITAL IMEDIATO NO SEU EMAIL',
+    '+ BÔNUS EXTRA - SURPRESA',
   ];
 
   return (
@@ -87,7 +88,7 @@ export function OfferCard() {
         </p>
 
         {/* Included checklist */}
-        <ul className="mx-auto mt-7 max-w-[380px] space-y-3 text-left">
+        <ul className="mx-auto mt-7 max-w-[420px] space-y-3 text-left">
           {includedItems.map((item) => (
             <li key={item} className="flex items-center gap-3 text-sm sm:text-[15px] font-semibold text-[#eaf2fc]">
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#9FEF38]/15 text-[#9FEF38]">

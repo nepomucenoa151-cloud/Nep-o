@@ -3,7 +3,7 @@
  * Altere CHECKOUT_URL, PRODUCT_PRICE e PRODUCT_CONDITIONS conforme sua plataforma de pagamento.
  */
 
-export const CHECKOUT_URL = '';
+export const CHECKOUT_URL = 'https://pay.wiapy.com/O-AifdQ-fKO';
 
 export const PRODUCT_CONFIG = {
   brand: 'ATLAS DO MECÂNICO',
